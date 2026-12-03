@@ -1,9 +1,58 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>访问管理 · 旅行手册</title>  <script type="module" crossorigin src="./assets/admin-C0-2Dw0B.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/transport-D4fPLsoU.js">
-</head>
-<body><main style="max-width:34rem;margin:3rem auto;padding:0 1rem;font:1rem system-ui">
-<h1>访问管理</h1><p id="status" role="status">正在前往安全管理页…</p>
-<a href="./trips-admin.html">返回旅行管理</a></main>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>费用分类档案 · 旅行手册</title>
+    <link rel="icon" href="./resources/icon-192.png" />
+    <script type="module" crossorigin src="./assets/admin-B0GrNml0.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BgSMLyem.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-CG0xQxTv.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BF9Nw04V.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-D9wDT4mW.css">
+  </head>
+  <body>
+    <div class="app admin-app finance-app access-app">
+      <header class="archive-bar">
+        <a href="./" class="archive-brand"
+          ><span class="archive-mark" data-ui-icon="compass"></span>
+          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
+        >
+        <div class="viewer-actions">
+          <div id="viewerIdentity" class="viewer-identity">
+            <span
+              id="viewerAvatar"
+              class="viewer-avatar"
+              aria-hidden="true"
+            ></span
+            ><span id="viewerName">验证中</span
+            ><span id="viewerRole" class="role-badge">管理员</span>
+          </div>
+          <button id="logoutButton" class="logout-button" type="button">
+            退出
+          </button>
+        </div>
+      </header>
+      <div class="admin-breadcrumb">
+        <a href="./trips-admin.html">← 返回旅行管理</a
+        ><button id="themeToggle" class="theme-pill" aria-label="切换主题">
+          ☾
+        </button>
+      </div>
+      <nav class="admin-tabs" aria-label="管理页面">
+        <a href="./trips-admin.html"
+          ><span data-ui-icon="collection"></span>旅行管理</a
+        ><a href="./admin.html" aria-current="page"><span data-ui-icon="shield"></span>访问管理</a
+        ><a href="./categories.html"
+          ><span data-ui-icon="booking"></span>费用分类</a
+        >
+      </nav>
+      <header class="admin-heading"><div><div class="eyebrow">TRAVEL TOGETHER</div><h1>访问管理<span>.</span></h1><p>管理同行人信息、访问码与旅行权限。</p></div></header>
+      <p id="status" class="archive-status" role="status">正在加载访问管理…</p>
+      <iframe id="accessFrame" title="同行人访问管理" hidden style="display:block;width:100%;height:0;border:0;overflow:hidden" scrolling="no" referrerpolicy="same-origin"></iframe>
+      <p id="accessRetry" hidden><button type="button" id="retryAccess" class="primary">重新加载</button></p>
+    </div>
+  </body>
+</html>

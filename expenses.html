@@ -2,18 +2,18 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="theme-color" content="#f4f6f3" />
     <title>费用账本 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/expenses-DhW6BI5F.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/transport-D4fPLsoU.js">
-    <link rel="modulepreload" crossorigin href="./assets/theme-DrzX5kCm.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-CF63zd-g.js">
+    <script type="module" crossorigin src="./assets/expenses-kuTkwZgk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BgSMLyem.js">
+    <link rel="modulepreload" crossorigin href="./assets/attachments-rOZGlQ0O.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-CG0xQxTv.js">
     <link rel="modulepreload" crossorigin href="./assets/finance-DQxZUCJ9.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-lRyuvSgW.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BF9Nw04V.css">
     <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-C82rPIE5.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-D9wDT4mW.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-C3nAsgKB.css">
   </head>
   <body>
@@ -266,6 +266,19 @@
                 rows="3"
               ></textarea>
             </label>
+            <section id="expenseFilesSection" class="full expense-files-section" aria-labelledby="expenseFilesHeading">
+              <h3 id="expenseFilesHeading">账单附件<span>（可选）</span></h3>
+              <p>拍摄账单，或选择消费截图、PDF。保存费用后自动上传，同行人可查看。</p>
+              <div class="expense-file-buttons">
+                <button id="takeExpensePhoto" type="button">拍照上传</button>
+                <button id="chooseExpenseFiles" type="button">选择文件</button>
+                <a id="expenseExistingFiles" hidden>查看已上传附件 ↗</a>
+              </div>
+              <input id="expenseCamera" type="file" accept="image/*" capture="environment" hidden>
+              <input id="expenseFiles" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf" multiple hidden>
+              <ul id="expenseFileQueue" class="expense-file-queue" aria-live="polite"></ul>
+              <p class="finance-footnote">支持 JPG、PNG、WebP、PDF，每个文件不超过 10 MB，每笔最多 20 个附件。</p>
+            </section>
           </div>
         </fieldset>
         <div id="expenseError" class="finance-error" role="alert"></div>

@@ -1,0 +1,1 @@
+var e=0xa00000;function t(e){let t=t=>t.every((t,n)=>e[n]===t);return t([137,80,78,71,13,10,26,10])?`image/png`:t([255,216,255])?`image/jpeg`:t([82,73,70,70])&&[87,69,66,80].every((t,n)=>e[n+8]===t)?`image/webp`:t([37,80,68,70,45])?`application/pdf`:null}function n(e){return e>=1048576?(e/1024/1024).toFixed(1)+` MB`:Math.max(1,Math.ceil(e/1024))+` KB`}export{e as n,n as r,t};
