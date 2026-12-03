@@ -1,0 +1,1 @@
+async function e(e,t){let n=crypto.randomUUID();window.dispatchEvent(new CustomEvent(`roytrip:loading-start`,{detail:{id:n,text:e}}));try{return await new Promise(e=>requestAnimationFrame(()=>requestAnimationFrame(()=>e()))),await t()}finally{window.dispatchEvent(new CustomEvent(`roytrip:loading-end`,{detail:{id:n}}))}}export{e as t};

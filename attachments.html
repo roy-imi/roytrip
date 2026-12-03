@@ -1,23 +1,27 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <link rel="stylesheet" href="./page-loading.css">
+    <script defer src="./page-loading.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <meta name="theme-color" content="#f4f6f3" />
     <title>凭证附件 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/attachments-hIL9uCLz.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BgSMLyem.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-CG0xQxTv.js">
+    <script type="module" crossorigin src="./assets/attachments-sSz13Krw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BPi9hkYe.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-feedback-Bx0shgX0.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-BjGmqC9D.js">
     <link rel="modulepreload" crossorigin href="./assets/pdf.worker.min-DZWajl0-.js">
     <link rel="modulepreload" crossorigin href="./assets/attachments-rOZGlQ0O.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-BF9Nw04V.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CCJponS3.css">
     <link rel="stylesheet" crossorigin href="./assets/archive-DJW0xWGk.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-D9wDT4mW.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DVRMaL5O.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-C3nAsgKB.css">
   </head>
   <body>
+    <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
     <div class="app finance-app attachments-app">
       <header class="archive-bar">
         <a href="./" class="archive-brand"
@@ -74,7 +78,7 @@
           ></label>
           <div class="attachment-toolbar-actions">
             <a id="attachmentLedger" href="./expenses.html">费用账本 ↗</a
-            ><button id="refreshAttachments" type="button">刷新</button
+            ><button id="refreshAttachments" type="button" hidden>刷新</button
             ><button id="showAttachmentUpload" class="primary" type="button">
               ＋ 上传附件
             </button>
