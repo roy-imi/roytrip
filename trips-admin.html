@@ -8,16 +8,16 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>旅行管理 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/trips-admin-DQi5ShvC.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-CINGAkHZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-DmfoFbny.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-DpWo73qM.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-share-Gcfd52PV.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-planning-Ci-3b-EF.js">
+    <script type="module" crossorigin src="./assets/trips-admin-Bs1OimMC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-CpBlcgT7.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-CkzhLrn3.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-BFTBKnWy.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-share-CzF_YtsM.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-planning-Iibvw7aF.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-asG3a4RI.css">
     <link rel="stylesheet" crossorigin href="./assets/archive-DXZYVoZJ.css">
     <link rel="stylesheet" crossorigin href="./assets/trip-share-Cq-GrN6I.css">
-    <link rel="stylesheet" crossorigin href="./assets/trips-admin-Ppk_LiIJ.css">
+    <link rel="stylesheet" crossorigin href="./assets/trips-admin-Be-YRsa_.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -127,19 +127,22 @@
             </button>
           </div>
           <div class="collection-view-tools">
-            <div id="tripOverview" class="trip-overview"></div>
-            <div>
-              <select id="tripPhaseFilter" aria-label="按出行时间筛选">
-                <option value="all">所有出行时间</option>
-                <option value="upcoming">待出发</option>
-                <option value="past">已结束</option></select
-              ><select id="tripSort" aria-label="旅行排序">
+            <div id="tripOverview" class="trip-overview" role="group" aria-label="按出行时间筛选">
+              <button type="button" data-trip-phase="all" aria-pressed="true"><span>全部</span><strong>—</strong></button>
+              <button type="button" data-trip-phase="upcoming" aria-pressed="false"><span>待出发</span><strong>—</strong></button>
+              <button type="button" data-trip-phase="past" aria-pressed="false"><span>已结束</span><strong>—</strong></button>
+            </div>
+            <label class="trip-sort-control">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>
+              <span>排序</span>
+              <select id="tripSort" aria-label="旅行排序">
                 <option value="manual">手动顺序</option>
                 <option value="date">出发日期</option>
                 <option value="updated">最近更新</option>
                 <option value="name">旅行名称</option>
               </select>
-            </div>
+              <svg class="trip-sort-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </label>
           </div>
           <div class="collection-list-heading">
             <div>
@@ -180,16 +183,17 @@
         >
           <div class="trip-editor-heading">
             <div>
-              <div class="eyebrow">TRIP EDITOR</div>
+              <div class="eyebrow">编辑旅行</div>
               <h2 id="editorTitle">新建旅行</h2>
               <p id="editorState" role="status">尚未保存</p>
             </div>
             <div class="editor-heading-actions">
               <button id="undoPlanning" type="button" disabled>
-                撤销编排操作</button
+                撤销</button
               ><button id="cancelEditor" type="button">← 返回旅行列表</button>
             </div>
           </div>
+          <label class="editor-section-picker">编辑内容<select id="editorSectionSelect" aria-label="切换编辑内容"></select></label>
           <nav id="editorTabs" class="editor-tabs" aria-label="旅行内容"></nav>
           <form id="tripForm" novalidate>
             <aside class="planning-review" id="planningReview" hidden>
@@ -203,12 +207,8 @@
             <div id="editorBody"></div>
             <div id="editorError" role="alert" class="form-error"></div>
             <div class="trip-save-bar">
-              <span>草稿自动保存在本机；发布仅对已有授权的同行人开放。</span
-              ><button type="button" id="saveDraft">保存本机草稿</button
-              ><button type="button" id="previewDraft">预览草稿</button
-              ><button type="submit" id="saveTrip" class="primary">
-                发布行程</button
-              ><button type="button" id="savePreview">发布并预览 ↗</button>
+              <span>草稿自动保存在此设备，发布后同行人才能看到。</span>
+              <div class="editor-save-actions"><button type="button" id="previewDraft">预览</button><button type="submit" id="saveTrip" class="primary">发布行程</button><details class="editor-extra-actions"><summary aria-label="更多保存选项">···</summary><div><button type="button" id="saveDraft">保存本机草稿</button><button type="button" id="savePreview">发布并打开手册 ↗</button></div></details></div>
             </div>
           </form>
         </section>
@@ -272,10 +272,6 @@
           </div>
         </form>
       </dialog>
-      <p class="admin-footnote">
-        旅行内容与访问 token 分开管理。私有草稿仅管理员可见。发布后仍按原 token
-        授权范围开放，不会新建或扩大授权。
-      </p>
     </div>
   </body>
 </html>
