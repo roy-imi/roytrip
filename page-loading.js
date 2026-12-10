@@ -16,7 +16,7 @@
   }
   const jobs=new Map();
   const label=overlay.querySelector('p');
-  let initial=true, navigation=false, timer;
+  let initial=true, navigation=false, timer, startupTimer, recovery, appReady=false;
   function paint(){overlay.hidden=!(initial||navigation||jobs.size);if(jobs.size)label.textContent=[...jobs.values()].at(-1);}
   let finished=false;
   function loaded(){
@@ -30,9 +30,12 @@
       }));
     }else{initial=false;paint();}
   }
-  window.addEventListener('roytrip:page-ready',loaded,{once:true});
+  window.addEventListener('roytrip:page-ready',()=>{
+    appReady=true;clearTimeout(startupTimer);recovery?.remove();loaded();
+  },{once:true});
   window.addEventListener('error',event=>{
     if(!(event.target instanceof HTMLScriptElement)||event.target.type!=='module')return;
+    appReady=true;clearTimeout(startupTimer);recovery?.remove();
     loaded();
     const host=document.getElementById('tripContent')||document.querySelector('main')||document.body;
     const box=document.createElement('section');box.setAttribute('role','alert');box.style.cssText='margin:24px;padding:24px;border:1px solid #a9b9ae;border-radius:14px;background:var(--paper,#fff);color:var(--ink,#26372e)';
@@ -43,7 +46,17 @@
   },true);
   if(!returning){if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded,{once:true});}
   // A stalled third-party image must not permanently cover an otherwise usable page.
-  setTimeout(loaded,20000);
+  startupTimer=setTimeout(()=>{
+    loaded();
+    if(appReady)return;
+    recovery=document.createElement('aside');recovery.id='pageLoadingRecovery';recovery.setAttribute('role','status');
+    const text=document.createElement('p');text.textContent='加载时间较长，请检查网络，或重新加载当前页面。旅行选择会保留。';
+    const retry=document.createElement('button');retry.type='button';retry.textContent='重新加载页面';
+    retry.onclick=()=>{const url=new URL(location.href);url.searchParams.set('_refresh',Date.now().toString());location.replace(url.href);};
+    recovery.append(text,retry);
+    const status=document.getElementById('archiveStatus');
+    if(status)status.after(recovery);else(document.querySelector('main')||document.body).prepend(recovery);
+  },20000);
   window.addEventListener('roytrip:loading-start',event=>{jobs.set(event.detail.id,event.detail.text);paint();});
   window.addEventListener('roytrip:loading-end',event=>{jobs.delete(event.detail.id);paint();});
   window.addEventListener('beforeunload',()=>{try{if(sessionStorage.getItem('roytrip-pull-return'))return;}catch{}navigation=true;label.textContent='正在刷新或打开页面…';paint();clearTimeout(timer);timer=setTimeout(()=>{navigation=false;paint();},12000);});
