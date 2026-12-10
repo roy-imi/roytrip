@@ -6,11 +6,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>行程地图</title>
-    <script type="module" crossorigin src="./assets/journey-map-CA1gWqNz.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-B8JkcNoQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-BKukDK22.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-JcMDmdm3.css">
-    <link rel="stylesheet" crossorigin href="./assets/journey-map-BU8FF1kL.css">
+    <script type="module" crossorigin src="./assets/journey-map-BXWTKxbn.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BMxAUt_P.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-CSEOfTkZ.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CCD0BlLO.css">
+    <link rel="stylesheet" crossorigin href="./assets/journey-map-BXPQQ509.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -26,7 +26,6 @@
         </div>
         <label>切换旅行<select id="trip" aria-label="切换旅行"></select></label>
       </div>
-      <p id="fatal" role="alert"></p>
       <div class="journey-layout">
         <section class="map-card">
           <div class="map-toolbar">
@@ -40,6 +39,7 @@
           <div class="map-stage">
             <div id="map" aria-label="可拖动和缩放的行程地图"></div>
             <div class="map-note" id="mapNote">正在加载地图…</div>
+            <p id="fatal" role="alert"></p>
           </div>
           <nav class="day-tabs" id="days" aria-label="按日期查看行程"></nav>
         </section>

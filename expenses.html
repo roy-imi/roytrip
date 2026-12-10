@@ -8,16 +8,16 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>费用账本 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/expenses-DjC4w9gZ.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-B8JkcNoQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-Cld9N4Si.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-BKukDK22.js">
+    <script type="module" crossorigin src="./assets/expenses-Bq9MvZP2.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BMxAUt_P.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-CSEOfTkZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-WKK9BBNU.js">
     <link rel="modulepreload" crossorigin href="./assets/refresh-feedback-Bx0shgX0.js">
-    <link rel="modulepreload" crossorigin href="./assets/attachments-rOZGlQ0O.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-JcMDmdm3.css">
+    <link rel="modulepreload" crossorigin href="./assets/attachments-d04-g4HD.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CCD0BlLO.css">
     <link rel="stylesheet" crossorigin href="./assets/archive-DXZYVoZJ.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-CIxM6aeG.css">
-    <link rel="stylesheet" crossorigin href="./assets/attachments-C3nAsgKB.css">
+    <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-De8KOb12.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -55,7 +55,6 @@
         <div>
           <div class="eyebrow">EVERY LITTLE MOMENT COUNTS</div>
           <h1>旅行费用</h1>
-          <p id="financeSubtitle">让每一笔花费，都清清楚楚。</p>
         </div>
         <label class="finance-trip-select"
           >当前旅行<select
@@ -81,7 +80,7 @@
             ><button type="button" data-view="stats">统计图表</button
             ><button type="button" data-view="settlement">最终分账</button>
           </nav>
-          <div class="finance-actions">
+          <div id="financeActions" class="finance-actions">
             <button id="refreshFinance" type="button" hidden>刷新账本</button
             ><a
               id="expenseAttachments"
@@ -131,23 +130,37 @@
                   ><label>结束日期<input id="filterEnd" type="date" /></label>
                 </div>
                 <div class="finance-date-footer">
-                  <span>选择后立即筛选</span
-                  ><button id="closeFinanceDates" type="button">完成</button>
+                  <button id="allFinanceDates" type="button">全部日期</button>
+                  <button id="closeFinanceDates" type="button">完成</button>
                 </div>
               </div>
             </details>
-            <label id="filterCategoryControl" class="finance-filter-select"
-              ><span data-ui-icon="tag"></span
-              ><select id="filterCategory" aria-label="费用分类">
-                <option value="">全部分类</option></select
-              ><span class="filter-chevron" data-ui-icon="chevron"></span
-            ></label>
-            <label id="filterMemberControl" class="finance-filter-select"
-              ><span data-ui-icon="users"></span
-              ><select id="filterMember" aria-label="相关成员">
-                <option value="">全部成员</option></select
-              ><span class="filter-chevron" data-ui-icon="chevron"></span
-            ></label>
+            <details id="filterCategoryControl" class="finance-date-filter finance-multi-filter">
+              <summary aria-label="费用分类（可多选）">
+                <span data-ui-icon="tag"></span><span id="filterCategoryLabel">全部分类</span>
+                <span class="filter-chevron" data-ui-icon="chevron"></span>
+              </summary>
+              <div class="finance-date-popover finance-choice-popover">
+                <div id="filterCategory" class="finance-filter-choices" role="group" aria-label="费用分类（可多选）"></div>
+                <div class="finance-date-footer">
+                  <button type="button" data-clear-choices="category">清除选择</button>
+                  <button type="button" data-close-filter>完成</button>
+                </div>
+              </div>
+            </details>
+            <details id="filterMemberControl" class="finance-date-filter finance-multi-filter">
+              <summary aria-label="相关成员（可多选）">
+                <span data-ui-icon="users"></span><span id="filterMemberLabel">全部成员</span>
+                <span class="filter-chevron" data-ui-icon="chevron"></span>
+              </summary>
+              <div class="finance-date-popover finance-choice-popover">
+                <div id="filterMember" class="finance-filter-choices" role="group" aria-label="相关成员（可多选）"></div>
+                <div class="finance-date-footer">
+                  <button type="button" data-clear-choices="member">清除选择</button>
+                  <button type="button" data-close-filter>完成</button>
+                </div>
+              </div>
+            </details>
             <label id="filterSearchControl" class="finance-filter-search"
               ><span data-ui-icon="search"></span
               ><input
