@@ -2,9 +2,9 @@ const SCOPE = new URL(self.registration.scope);
 const LEGACY_PREFIX = 'travel-pages:' + SCOPE.pathname + ':';
 const CACHE_PREFIX = 'travel-pages:static:' + SCOPE.pathname + ':';
 const publicCache = key => key.startsWith(CACHE_PREFIX) || (key.startsWith(LEGACY_PREFIX) && /^[a-f0-9]{16}$/.test(key.slice(LEGACY_PREFIX.length)));
-const CACHE = CACHE_PREFIX + '84e429009ba25d94';
+const CACHE = CACHE_PREFIX + '2e5a5541722f7a56';
 const scoped = (path) => new URL('./' + path.replace(/^\//, ''), SCOPE).href;
-const SHELL = ["/index.html","/page-loading.css","/page-loading.js","/","/trip-template.html","/manifest.webmanifest","/resources/icon-192.png","/resources/icon-512.png","/assets/admin-vExanHLF.js","/assets/archive-DyFQirDk.css","/assets/archive-rPFeudQM.js","/assets/attachments-Ddg_CQWm.css","/assets/booking-detail-Bi3Q_UAy.js","/assets/categories-C5HC-mWq.js","/assets/expenses-iXuJz-SZ.js","/assets/finance-ui-Djv1JeFE.css","/assets/index-B3gsYPQF.css","/assets/index-BzjWlTTQ.js","/assets/journey-map-BXPQQ509.css","/assets/journey-map-CGGO2dCb.js","/assets/preload-helper-CeE-F8Lt.js","/assets/refresh-feedback-Bx0shgX0.js","/assets/rolldown-runtime-BLXQ4ufn.js","/assets/theme-GAu17UWW.css","/assets/theme-yQfiuoiF.js","/assets/trip-document-B1lDCSCL.js","/assets/trip-planning-Cq-GrN6I.css","/assets/trip-planning-DpqfziLS.js","/assets/trips-admin-CJTOUgVJ.css","/assets/trips-admin-qJvhG_Kq.js"];
+const SHELL = ["/index.html","/journey-map.html","/page-loading.css","/page-loading.js","/","/trip-template.html","/manifest.webmanifest","/resources/icon-192.png","/resources/icon-512.png","/assets/admin-OfiUocbp.js","/assets/archive-BOwr1Xjp.js","/assets/archive-DyFQirDk.css","/assets/attachments-Ddg_CQWm.css","/assets/booking-detail-8isosXvV.js","/assets/categories-DL4Gozpi.js","/assets/expenses-DZg4M-2F.js","/assets/finance-ui-Djv1JeFE.css","/assets/index-B3gsYPQF.css","/assets/index-BSpXUW23.js","/assets/journey-map-BXPQQ509.css","/assets/journey-map-CaIWEgPE.js","/assets/preload-helper-CeE-F8Lt.js","/assets/refresh-feedback-Bx0shgX0.js","/assets/rolldown-runtime-BLXQ4ufn.js","/assets/theme-BzYfpNtY.js","/assets/theme-GAu17UWW.css","/assets/trip-document-C1Lds53J.js","/assets/trip-planning-Cq-GrN6I.css","/assets/trip-planning-hKZ5xnyw.js","/assets/trips-admin-CJTOUgVJ.css","/assets/trips-admin-DaEtTb7l.js"];
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
@@ -54,12 +54,20 @@ self.addEventListener('fetch', (event) => {
       }).catch(async () => (await caches.open(CACHE).then(cache => cache.match(scoped('/trip-template.html')))) ?? new Response('请联网后重试。', { status: 503 })),
     );
   } else if (event.request.mode === 'navigate') {
+    const destination = scoped(path === '/' ? '/index.html' : path);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
     event.respondWith(
-      fetch(event.request).catch(
-        async () =>
-          (await caches.open(CACHE).then(cache => cache.match(scoped('/index.html')))) ??
-          new Response('请联网后重新打开手册。', { status: 503 }),
-      ),
+      fetch(event.request, { signal: controller.signal }).then(response => {
+        if (!response.ok) throw new Error('Page unavailable');
+        return response;
+      }).catch(async () => {
+        // A map (or another page) must never receive the handbook's HTML.
+        const saved = await caches.open(CACHE).then(cache => cache.match(destination)).catch(() => undefined);
+        return saved ?? new Response('页面暂时无法加载，请联网后重试。', {
+          status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+      }).finally(() => clearTimeout(timeout)),
     );
   } else if (SHELL.includes(path)) {
     event.respondWith(
