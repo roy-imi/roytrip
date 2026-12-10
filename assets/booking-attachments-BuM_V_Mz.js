@@ -1,0 +1,1 @@
+export{t as openBookingAttachments}from"./trip-view-ubPnxfXt.js";
