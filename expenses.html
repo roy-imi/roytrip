@@ -8,16 +8,16 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>费用账本 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/expenses-BPHaqc5e.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-DAETjns6.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-Dqzm4X-L.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-CqS4c4Ep.js">
+    <script type="module" crossorigin src="./assets/expenses-5JJzGHWU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-CN7MXp9Z.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-BQYSOClT.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-XlaBNAKm.js">
     <link rel="modulepreload" crossorigin href="./assets/refresh-feedback-Bx0shgX0.js">
     <link rel="modulepreload" crossorigin href="./assets/attachments-d04-g4HD.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
     <link rel="stylesheet" crossorigin href="./assets/archive-DyFQirDk.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-Djv1JeFE.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DMrQK01e.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -238,6 +238,8 @@
       <form id="expenseForm" novalidate>
         <fieldset id="expenseFields">
           <div class="finance-form-grid">
+            <label class="full" id="expenseBookingLabel">关联预订（可选）<select id="expenseBooking"><option value="">不关联预订</option></select></label>
+            <p id="expenseBookingHint" class="full" role="status" hidden></p>
             <label class="full"
               >款项名称<input
                 id="expenseTitle"
