@@ -21,17 +21,18 @@
 </aside>
 
 <nav class="quick-nav" aria-label="页面导航">
-  <a href="#overview"><span data-ui-icon="map"></span>总览</a
+  <a href="#todayPanel" hidden><span data-ui-icon="clock"></span>今天</a><a href="#overview"><span data-ui-icon="map"></span>总览</a
   ><a href="#bookings"><span data-ui-icon="booking"></span>预订</a
   ><a href="#daily"><span data-ui-icon="calendar"></span>每日行程</a
   ><a href="#packing"><span data-ui-icon="bag"></span>行李</a
-  ><a href="#todos"><span data-ui-icon="check"></span>待办清单</a
+  ><a href="#todos"><span data-ui-icon="check"></span>待办</a
   ><a href="#tips"><span data-ui-icon="tip"></span>贴士</a>
 </nav>
 
+<section id="todayPanel" aria-label="当天行程" hidden></section>
 <section class="hero" id="focusCard" hidden>
   <div class="focus-label">
-    <span data-ui-icon="compass"></span>此刻关注 · NEXT UP
+    <span data-ui-icon="compass"></span>行程倒计时
   </div>
   <div class="hero-main">
     <div>
@@ -75,6 +76,7 @@
     <div>
       <h2><span data-ui-icon="map"></span>行程总览</h2>
     </div>
+    <button id="todayPreview" type="button" hidden aria-expanded="false" aria-controls="todayPanel">首日预览</button>
     <a
       class="map-full-link"
       id="overviewMapFull"

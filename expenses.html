@@ -8,16 +8,16 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>费用账本 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/expenses-kAGGrIPO.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-u2xAazAu.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-BI0eZJu5.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-BTwUT1-x.js">
+    <script type="module" crossorigin src="./assets/expenses-CtiytKQX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BP4cy0lb.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-B_SybNmU.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D6e1pJUQ.js">
     <link rel="modulepreload" crossorigin href="./assets/refresh-feedback-Bx0shgX0.js">
-    <link rel="modulepreload" crossorigin href="./assets/attachments-d04-g4HD.js">
+    <link rel="modulepreload" crossorigin href="./assets/attachments-DsNEM44H.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
     <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DMrQK01e.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DRqIYh5Z.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -121,16 +121,23 @@
           <details id="financeDateFilter" class="finance-date-filter" data-dismissible-menu>
               <summary aria-label="筛选日期">
                 <span data-ui-icon="calendar"></span
-                ><span id="filterDateLabel">全部日期</span
+                ><span id="filterDateLabel">全部费用</span
                 ><span class="filter-chevron" data-ui-icon="chevron"></span>
               </summary>
               <div class="finance-date-popover">
-                <div class="finance-date-fields">
+                <div class="finance-date-presets" role="group" aria-label="日期范围">
+                  <button type="button" data-period="all">全部费用</button>
+                  <button type="button" data-period="before">行前支出</button>
+                  <button type="button" data-period="trip">旅行期间</button>
+                  <button type="button" data-period="custom">自定义</button>
+                </div>
+                <label class="finance-date-basis">日期依据<select id="dateBasis"><option value="purchase">消费日期</option><option value="itinerary">行程归属日</option></select></label>
+                <div class="finance-date-fields" id="customFinanceDates" hidden>
                   <label>开始日期<input id="filterStart" type="date" /></label
                   ><label>结束日期<input id="filterEnd" type="date" /></label>
                 </div>
                 <div class="finance-date-footer">
-                  <button id="allFinanceDates" type="button">全部日期</button>
+                  <span id="financePeriodHint"></span>
                   <button id="closeFinanceDates" type="button">完成</button>
                 </div>
               </div>
@@ -251,7 +258,8 @@
                 id="expenseSource"
                 maxlength="120"
                 placeholder="如携程、Airbnb" /></label
-            ><label>日期<input id="expenseDate" type="date" required /></label
+            ><label>消费日期<input id="expenseDate" type="date" required /></label
+            ><label id="expenseItineraryLabel">行程归属日（选填）<input id="expenseItineraryDate" type="date" /></label
             ><label id="expenseCategoryLabel"
               >费用分类<select id="expenseCategory"></select></label
             ><label

@@ -10,19 +10,20 @@
     <link rel="icon" href="./resources/icon-192.png" />
     <link rel="apple-touch-icon" href="./resources/icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-1fgk5aiL.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="modulepreload" crossorigin href="./assets/theme-u2xAazAu.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-BTwUT1-x.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-BI0eZJu5.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-planning-DV9HAICb.js">
-    <link rel="modulepreload" crossorigin href="./assets/attachments-d04-g4HD.js">
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CeE-F8Lt.js">
+    <script type="module" crossorigin src="./assets/index--jwUCSIm.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BP4cy0lb.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-B_SybNmU.js">
+    <link rel="modulepreload" crossorigin href="./assets/attachments-DsNEM44H.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-planning-C3-eCqgk.js">
+    <link rel="modulepreload" crossorigin href="./assets/map-document-3yq38PSB.js">
+    <link rel="modulepreload" crossorigin href="./assets/pdf.worker.min-DZWajl0-.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D6e1pJUQ.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
-    <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
-    <link rel="stylesheet" crossorigin href="./assets/trip-planning-BYAh9bNN.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-dX2TdatW.css">
+    <link rel="stylesheet" crossorigin href="./assets/trip-planning-BYAh9bNN.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cb6CN_A9.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -145,9 +146,9 @@
           class="trip-money-link"
           href="./attachments.html"
           ><span data-ui-icon="document"></span> 凭证附件</a
-        ><button id="shareTrip" type="button">
-          <span data-ui-icon="share"></span> 分享旅行</button
-        ><button id="installShortcut" type="button" aria-haspopup="dialog">
+        ><button id="tripToolkit" type="button" aria-haspopup="dialog">
+          <span data-ui-icon="compass"></span> 旅行工具</button
+        ><details id="travelMore"><summary aria-label="更多旅行工具"><span aria-hidden="true">•••</span> 更多</summary><div class="travel-options"><button id="shareTrip" type="button"><span data-ui-icon="share"></span> 分享旅行</button><button id="installShortcut" type="button" aria-haspopup="dialog">
           <span data-ui-icon="device"></span> 添加到桌面</button
         ><button
           id="downloadCalendar"
@@ -159,7 +160,7 @@
         ><button id="printTrip" type="button" aria-label="打印 / PDF 预览 ↗">
           <span data-ui-icon="print"></span> 打印 / PDF
         </button>
-      </div>
+      </div></details></div>
       <main id="tripContent" hidden></main>
       <p id="pwaStatus" class="pwa-status">正在准备离线手册…</p>
     </div>
