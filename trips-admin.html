@@ -8,45 +8,49 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>旅行管理 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/trips-admin-KRUY4msl.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BP4cy0lb.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-D6e1pJUQ.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-B_SybNmU.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-planning-C3-eCqgk.js">
+    <script type="module" crossorigin src="./assets/trips-admin-C0cCreg_.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-8eqkwRAU.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D9eWT9NZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-CawAZUcB.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-planning-dKIIKsPU.js">
+    <link rel="modulepreload" crossorigin href="./assets/participants-Ct-WL16X.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
-    <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DEd8cO8l.css">
     <link rel="stylesheet" crossorigin href="./assets/trip-planning-BYAh9bNN.css">
-    <link rel="stylesheet" crossorigin href="./assets/trips-admin-CXOeWpWn.css">
+    <link rel="stylesheet" crossorigin href="./assets/trips-admin-nwaCmQZV.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
     <div class="app admin-app trip-manager">
-      <header class="archive-bar">
-        <a href="./" class="archive-brand admin-brand"
-          ><span
-            class="archive-mark"
-            data-ui-icon="compass"
-            aria-hidden="true"
-          ></span>
-          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
-        >
-        <div class="viewer-actions">
-          <div class="viewer-identity" id="viewerIdentity">
-            <span class="viewer-avatar" id="viewerAvatar"></span
-            ><span id="viewerName">验证中</span
-            ><span id="viewerRole" class="role-badge">管理员</span>
-          </div>
-          <button type="button" class="logout-button" id="logoutButton">
-            退出
+      <header class="archive-bar unified-topbar">
+        <div class="topbar-left">
+          <a href="./" class="topbar-back">← 旅行手册</a>
+        </div>
+        <div class="viewer-actions top-actions">
+          <button class="theme-pill icon-pill" id="themeToggle" type="button" aria-label="切换主题">
+            ☾
           </button>
+          <details class="viewer-menu" id="viewerMenu">
+            <summary class="viewer-avatar-trigger" aria-label="账户与菜单">
+              <span class="viewer-avatar" id="viewerAvatar" aria-hidden="true"></span>
+            </summary>
+            <div class="viewer-popover">
+              <div class="viewer-identity" id="viewerIdentity">
+                <span class="viewer-avatar" id="viewerMenuAvatar" aria-hidden="true"></span>
+                <div class="viewer-identity-text">
+                  <span id="viewerName">验证中</span>
+                  <span id="viewerRole" class="role-badge">管理员</span>
+                </div>
+              </div>
+              <div class="viewer-popover-items">
+                <button type="button" class="viewer-menu-item logout-button" id="logoutButton">
+                  退出登录
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
       </header>
-      <div class="admin-breadcrumb">
-        <a href="./">← 返回旅行手册</a
-        ><button class="theme-pill" id="themeToggle" aria-label="切换主题">
-          ☾
-        </button>
-      </div>
       <nav class="admin-tabs" aria-label="管理页面">
         <a href="./trips-admin.html" aria-current="page"
           ><span data-ui-icon="collection"></span>旅行管理</a
@@ -103,6 +107,39 @@
             </p>
             <div id="localDraftList"></div>
           </section>
+          <div class="collection-view-tools">
+            <div id="tripOverview" class="trip-overview" role="group" aria-label="按出行时间筛选">
+              <button type="button" data-trip-phase="upcoming" aria-pressed="false"><span>待出发</span><strong>—</strong></button>
+              <button type="button" data-trip-phase="past" aria-pressed="false"><span>已结束</span><strong>—</strong></button>
+              <button type="button" data-trip-phase="all" aria-pressed="true"><span>全部</span><strong>—</strong></button>
+            </div>
+            <details class="more-filters-menu" id="tripMoreFilters" data-dismissible-menu>
+              <summary aria-label="更多筛选与排序">
+                <span data-ui-icon="filter"></span>
+                <span id="tripMoreFilterLabel">更多筛选</span>
+              </summary>
+              <div class="more-filters-popover">
+                <label class="more-filter-field">
+                  <span>发布状态</span>
+                  <select id="tripFilter" aria-label="旅行状态">
+                    <option value="all">全部状态</option>
+                    <option value="draft">私有草稿</option>
+                    <option value="planned">已计划</option>
+                    <option value="archived">已归档</option>
+                  </select>
+                </label>
+                <label class="more-filter-field">
+                  <span>排序方式</span>
+                  <select id="tripSort" aria-label="旅行排序">
+                    <option value="manual">手动顺序</option>
+                    <option value="date">出发日期</option>
+                    <option value="updated">最近更新</option>
+                    <option value="name">旅行名称</option>
+                  </select>
+                </label>
+              </div>
+            </details>
+          </div>
           <div class="collection-tools">
             <div class="collection-search">
               <label class="search-control"
@@ -113,35 +150,11 @@
                   id="tripSearch"
                   type="search"
                   placeholder="搜索旅行"
-                  aria-label="搜索旅行" /></label
-              ><select id="tripFilter" aria-label="旅行状态">
-                <option value="all">全部状态</option>
-                <option value="draft">私有草稿</option>
-                <option value="planned">已计划</option>
-                <option value="archived">已归档</option>
-              </select>
+                  aria-label="搜索旅行" /></label>
             </div>
             <button id="newTrip" class="primary">
               <span aria-hidden="true">＋</span> 新建旅行
             </button>
-          </div>
-          <div class="collection-view-tools">
-            <div id="tripOverview" class="trip-overview" role="group" aria-label="按出行时间筛选">
-              <button type="button" data-trip-phase="all" aria-pressed="true"><span>全部</span><strong>—</strong></button>
-              <button type="button" data-trip-phase="upcoming" aria-pressed="false"><span>待出发</span><strong>—</strong></button>
-              <button type="button" data-trip-phase="past" aria-pressed="false"><span>已结束</span><strong>—</strong></button>
-            </div>
-            <label class="trip-sort-control">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>
-              <span>排序</span>
-              <select id="tripSort" aria-label="旅行排序">
-                <option value="manual">手动顺序</option>
-                <option value="date">出发日期</option>
-                <option value="updated">最近更新</option>
-                <option value="name">旅行名称</option>
-              </select>
-              <svg class="trip-sort-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
-            </label>
           </div>
           <div class="collection-list-heading">
             <div>

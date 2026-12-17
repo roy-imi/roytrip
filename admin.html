@@ -8,42 +8,45 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>访问管理 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/admin-CxxuTawR.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BP4cy0lb.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-D6e1pJUQ.js">
+    <script type="module" crossorigin src="./assets/admin-OfGRa_i5.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-8eqkwRAU.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D9eWT9NZ.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
-    <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DRqIYh5Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DEd8cO8l.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-CjyY4PQ-.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
     <div class="app admin-app finance-app access-app">
-      <header class="archive-bar">
-        <a href="./" class="archive-brand"
-          ><span class="archive-mark" data-ui-icon="compass"></span>
-          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
-        >
-        <div class="viewer-actions">
-          <div id="viewerIdentity" class="viewer-identity">
-            <span
-              id="viewerAvatar"
-              class="viewer-avatar"
-              aria-hidden="true"
-            ></span
-            ><span id="viewerName">验证中</span
-            ><span id="viewerRole" class="role-badge">管理员</span>
-          </div>
-          <button id="logoutButton" class="logout-button" type="button">
-            退出
+      <header class="archive-bar unified-topbar">
+        <div class="topbar-left">
+          <a href="./trips-admin.html" class="topbar-back">← 旅行管理</a>
+        </div>
+        <div class="viewer-actions top-actions">
+          <button id="themeToggle" class="theme-pill icon-pill" type="button" aria-label="切换主题">
+            ☾
           </button>
+          <details class="viewer-menu" id="viewerMenu">
+            <summary class="viewer-avatar-trigger" aria-label="账户与菜单">
+              <span id="viewerAvatar" class="viewer-avatar" aria-hidden="true"></span>
+            </summary>
+            <div class="viewer-popover">
+              <div id="viewerIdentity" class="viewer-identity">
+                <span id="viewerMenuAvatar" class="viewer-avatar" aria-hidden="true"></span>
+                <div class="viewer-identity-text">
+                  <span id="viewerName">验证中</span>
+                  <span id="viewerRole" class="role-badge">管理员</span>
+                </div>
+              </div>
+              <div class="viewer-popover-items">
+                <button id="logoutButton" class="viewer-menu-item logout-button" type="button">
+                  退出登录
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
       </header>
-      <div class="admin-breadcrumb">
-        <a href="./trips-admin.html">← 返回旅行管理</a
-        ><button id="themeToggle" class="theme-pill" aria-label="切换主题">
-          ☾
-        </button>
-      </div>
       <nav class="admin-tabs" aria-label="管理页面">
         <a href="./trips-admin.html"
           ><span data-ui-icon="collection"></span>旅行管理</a

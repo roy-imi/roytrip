@@ -10,73 +10,87 @@
     <link rel="icon" href="./resources/icon-192.png" />
     <link rel="apple-touch-icon" href="./resources/icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
-    <script type="module" crossorigin src="./assets/index--jwUCSIm.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BP4cy0lb.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-B_SybNmU.js">
+    <script type="module" crossorigin src="./assets/index-DQ77oAge.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-8eqkwRAU.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-CawAZUcB.js">
     <link rel="modulepreload" crossorigin href="./assets/attachments-DsNEM44H.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-planning-C3-eCqgk.js">
+    <link rel="modulepreload" crossorigin href="./assets/participants-Ct-WL16X.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-planning-dKIIKsPU.js">
     <link rel="modulepreload" crossorigin href="./assets/map-document-3yq38PSB.js">
     <link rel="modulepreload" crossorigin href="./assets/pdf.worker.min-DZWajl0-.js">
     <link rel="modulepreload" crossorigin href="./assets/preload-helper-DUTjbZNf.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-D6e1pJUQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D9eWT9NZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/expense-draft-B-PGB_uY.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
     <link rel="stylesheet" crossorigin href="./assets/trip-planning-BYAh9bNN.css">
-    <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cb6CN_A9.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DEd8cO8l.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-FLZNRpcz.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
     <div class="app" id="app">
-      <div class="archive-bar">
-        <div class="archive-brand">
-          <span
-            class="archive-mark"
-            data-ui-icon="compass"
-            aria-hidden="true"
-          ></span>
-          <div><b>旅行手册</b><span>PLACES WE GO</span></div>
-        </div>
-        <div class="viewer-actions">
-          <a class="manage-link" href="./trips-admin.html" id="adminLink" hidden
-            >管理中心</a
-          >
-          <div class="viewer-identity" id="viewerIdentity">
-            <span
-              class="viewer-avatar"
-              id="viewerAvatar"
-              aria-hidden="true"
-            ></span
-            ><span id="viewerName">验证中</span
-            ><span id="viewerRole" class="role-badge" hidden>管理员</span>
-          </div>
-          <button class="logout-button" id="logoutButton" type="button">
-            退出
-          </button>
-        </div>
-      </div>
-      <div class="archive-toolbar">
-        <div class="trip-switcher">
-          <label for="tripSelect">我的旅行</label>
-          <div class="trip-select-wrap">
-            <select id="tripSelect" aria-label="选择旅行"></select
-            ><span aria-hidden="true">⌄</span>
+      <header class="archive-bar unified-topbar">
+        <div class="topbar-left">
+          <div class="trip-switcher">
+            <label for="tripSelect" class="sr-only">我的旅行</label>
+            <div class="trip-select-wrap">
+              <select id="tripSelect" aria-label="选择旅行"></select
+              ><span aria-hidden="true">⌄</span>
+            </div>
           </div>
         </div>
-        <div class="top-actions">
+        <div class="viewer-actions top-actions">
           <button
-            class="theme-pill map-pill"
-            id="mapButton"
-            aria-label="选择导航地图"
+            class="icon-pill"
+            id="headerSearchBtn"
+            type="button"
+            aria-label="搜索行程、预订与账单"
+            title="搜索"
           >
-            <span data-ui-icon="map"></span> 高德
+            <span data-ui-icon="search" aria-hidden="true"></span>
           </button>
-          <span class="offline-pill" id="offlinePill">在线</span
-          ><button class="theme-pill" id="themeToggle" aria-label="切换主题">
+          <button
+            class="theme-pill icon-pill"
+            id="themeToggle"
+            type="button"
+            aria-label="切换主题"
+          >
             ☾
           </button>
+          <details class="viewer-menu" id="viewerMenu">
+            <summary class="viewer-avatar-trigger" aria-label="账户与更多设置">
+              <span class="viewer-avatar" id="viewerAvatar" aria-hidden="true"></span>
+            </summary>
+            <div class="viewer-popover">
+              <div class="viewer-identity" id="viewerIdentity">
+                <span class="viewer-avatar" id="viewerMenuAvatar" aria-hidden="true"></span>
+                <div class="viewer-identity-text">
+                  <span id="viewerName">验证中</span>
+                  <span id="viewerRole" class="role-badge" hidden>管理员</span>
+                </div>
+                <span class="offline-pill" id="offlinePill">在线</span>
+              </div>
+              <div class="viewer-popover-items">
+                <button
+                  class="viewer-menu-item map-pill"
+                  id="mapButton"
+                  type="button"
+                  aria-label="选择导航地图"
+                >
+                  <span data-ui-icon="map"></span> 导航：高德
+                </button>
+                <a class="viewer-menu-item manage-link" href="./trips-admin.html" id="adminLink" hidden>
+                  <span data-ui-icon="collection"></span> 管理中心
+                </a>
+                <button class="viewer-menu-item logout-button" id="logoutButton" type="button">
+                  退出登录
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
-      </div>
+      </header>
       <p id="archiveStatus" class="archive-status" role="status">
         正在打开旅行手册…
       </p>

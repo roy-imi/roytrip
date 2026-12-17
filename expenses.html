@@ -8,56 +8,59 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>费用账本 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/expenses-CtiytKQX.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BP4cy0lb.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-B_SybNmU.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-D6e1pJUQ.js">
+    <script type="module" crossorigin src="./assets/expenses-8I_miTCf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-8eqkwRAU.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-CawAZUcB.js">
+    <link rel="modulepreload" crossorigin href="./assets/expense-draft-B-PGB_uY.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D9eWT9NZ.js">
     <link rel="modulepreload" crossorigin href="./assets/refresh-feedback-Bx0shgX0.js">
     <link rel="modulepreload" crossorigin href="./assets/attachments-DsNEM44H.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
-    <link rel="stylesheet" crossorigin href="./assets/archive-Cv6RAfTc.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-DEd8cO8l.css">
     <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DRqIYh5Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-CjyY4PQ-.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
     <div class="app finance-app">
-      <header class="archive-bar">
-        <a href="./" class="archive-brand"
-          ><span class="archive-mark" data-ui-icon="compass"></span>
-          <div><b>旅行手册</b><span>PLACES WE GO</span></div></a
-        >
-        <div class="viewer-actions">
-          <a href="./trips-admin.html" id="adminLink" class="manage-link" hidden
-            >管理中心</a
-          >
-          <div id="viewerIdentity" class="viewer-identity">
-            <span
-              id="viewerAvatar"
-              class="viewer-avatar"
-              aria-hidden="true"
-            ></span
-            ><span id="viewerName">验证中</span
-            ><span id="viewerRole" class="role-badge" hidden>管理员</span>
-          </div>
-          <button id="logoutButton" class="logout-button" type="button">
-            退出
+      <header class="archive-bar unified-topbar">
+        <div class="topbar-left">
+          <a id="backToTrip" href="./" class="topbar-back">← 旅行手册</a>
+        </div>
+        <div class="viewer-actions top-actions">
+          <button id="themeToggle" class="theme-pill icon-pill" type="button" aria-label="切换主题">
+            ☾
           </button>
+          <details class="viewer-menu" id="viewerMenu">
+            <summary class="viewer-avatar-trigger" aria-label="账户与菜单">
+              <span id="viewerAvatar" class="viewer-avatar" aria-hidden="true"></span>
+            </summary>
+            <div class="viewer-popover">
+              <div id="viewerIdentity" class="viewer-identity">
+                <span id="viewerMenuAvatar" class="viewer-avatar" aria-hidden="true"></span>
+                <div class="viewer-identity-text">
+                  <span id="viewerName">验证中</span>
+                  <span id="viewerRole" class="role-badge" hidden>管理员</span>
+                </div>
+              </div>
+              <div class="viewer-popover-items">
+                <a href="./trips-admin.html" id="adminLink" class="viewer-menu-item manage-link" hidden>
+                  <span data-ui-icon="collection"></span> 管理中心
+                </a>
+                <button id="logoutButton" class="viewer-menu-item logout-button" type="button">
+                  退出登录
+                </button>
+              </div>
+            </div>
+          </details>
         </div>
       </header>
-      <div class="finance-breadcrumb">
-        <a id="backToTrip" href="./">← 返回旅行手册</a
-        ><button id="themeToggle" class="theme-pill" aria-label="切换主题">
-          ☾
-        </button>
-      </div>
-      <header class="finance-heading">
+      <header class="finance-heading compact-heading">
         <div>
-          <div class="eyebrow">EVERY LITTLE MOMENT COUNTS</div>
-          <h1>旅行费用</h1>
+          <h1>费用账本</h1>
         </div>
         <label class="finance-trip-select"
-          >当前旅行<select
+          ><span class="sr-only">当前旅行</span><select
             id="financeTrip"
             aria-label="切换费用账本的旅行"
           ></select
