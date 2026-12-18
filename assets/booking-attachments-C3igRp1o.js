@@ -1,1 +1,0 @@
-export{t as openBookingAttachments}from"./trip-view-BKmbkmqt.js";

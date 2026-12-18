@@ -8,17 +8,17 @@
     <meta name="theme-color" content="#f4f6f3" />
     <title>费用账本 · 旅行手册</title>
     <link rel="icon" href="./resources/icon-192.png" />
-    <script type="module" crossorigin src="./assets/expenses-RfehQssR.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-DY_7bVwd.js">
-    <link rel="modulepreload" crossorigin href="./assets/trip-document-BAD2ux4k.js">
+    <script type="module" crossorigin src="./assets/expenses-ClOmNhir.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-IhgiFrCu.js">
+    <link rel="modulepreload" crossorigin href="./assets/trip-document-DFg0xail.js">
     <link rel="modulepreload" crossorigin href="./assets/expense-draft-B-PGB_uY.js">
-    <link rel="modulepreload" crossorigin href="./assets/archive-RAJGNS3U.js">
+    <link rel="modulepreload" crossorigin href="./assets/archive-D9LkWoH3.js">
     <link rel="modulepreload" crossorigin href="./assets/refresh-feedback-Bx0shgX0.js">
-    <link rel="modulepreload" crossorigin href="./assets/attachments-DsNEM44H.js">
+    <link rel="modulepreload" crossorigin href="./assets/attachments-BHMwbZHO.js">
     <link rel="stylesheet" crossorigin href="./assets/theme-GAu17UWW.css">
-    <link rel="stylesheet" crossorigin href="./assets/archive-CgJOngU2.css">
-    <link rel="stylesheet" crossorigin href="./assets/attachments-Ddg_CQWm.css">
-    <link rel="stylesheet" crossorigin href="./assets/finance-ui-C_fC9y5E.css">
+    <link rel="stylesheet" crossorigin href="./assets/archive-ChKQbQoK.css">
+    <link rel="stylesheet" crossorigin href="./assets/attachments-BgT9L7QG.css">
+    <link rel="stylesheet" crossorigin href="./assets/finance-ui-DdUngsdQ.css">
   </head>
   <body>
     <div id="pageLoading" role="status" aria-live="polite"><div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><p>正在加载页面…</p></div></div>
@@ -99,6 +99,7 @@
         <section
           id="financeFilters"
           class="finance-filter-panel"
+          data-mobile-open="false"
           aria-labelledby="financeFilterTitle"
         >
           <div class="finance-filter-heading">
@@ -111,16 +112,28 @@
                 hidden
               ></span>
             </div>
-            <button
-              id="clearFinanceFilters"
-              class="finance-filter-reset"
-              type="button"
-              disabled
-            >
-              <span data-ui-icon="reset"></span>重置筛选
-            </button>
+            <div class="finance-filter-heading-actions">
+              <button
+                id="clearFinanceFilters"
+                class="finance-filter-reset"
+                type="button"
+                disabled
+              >
+                <span data-ui-icon="reset"></span>重置筛选
+              </button>
+              <button
+                id="toggleFinanceFilters"
+                class="finance-filter-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="financeFilterControls"
+              >
+                <span class="finance-filter-toggle-label">展开筛选</span
+                ><span class="filter-chevron" data-ui-icon="chevron"></span>
+              </button>
+            </div>
           </div>
-          <div class="finance-filter-controls">
+          <div id="financeFilterControls" class="finance-filter-controls">
           <details id="financeDateFilter" class="finance-date-filter" data-dismissible-menu>
               <summary aria-label="筛选日期">
                 <span data-ui-icon="calendar"></span
